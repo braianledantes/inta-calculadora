@@ -54,9 +54,9 @@ export const getGasoil = async () => {
   } catch (error) {
     console.error("Error al obtener los precios de gasoil:", error);
     gasoilFetching = false;
-    gasoilWaiters.forEach(resolve => resolve([]));
+    gasoilWaiters.forEach(resolve => resolve({ grado2: 0, grado3: 0 }));
     gasoilWaiters = [];
-    return [];
+    return { grado2: 0, grado3: 0 };
   }
 };
 
