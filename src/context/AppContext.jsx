@@ -18,8 +18,8 @@ export function AppProvider({ children }) {
       const nuevosDolares = await getDolar();
       const dolares = [
         DOLAR_DEFAULT,
-        { tipo: TIPO_DOLARES.OFICIAL, valor: nuevosDolares.oficial },
-        { tipo: TIPO_DOLARES.TARJETA, valor: nuevosDolares.tarjeta },
+        { tipo: TIPO_DOLARES.OFICIAL, valor: nuevosDolares?.oficial ?? DOLAR_DEFAULT.valor },
+        { tipo: TIPO_DOLARES.TARJETA, valor: nuevosDolares?.tarjeta ?? DOLAR_DEFAULT.valor },
       ];
       // Actualiza el estado de los dólares
       maquinaria.setDolares(dolares);
@@ -32,8 +32,8 @@ export function AppProvider({ children }) {
       const nuevosGasoil = await getGasoil();
       const listaGasoil = [
         GASOIL_DEFAULT,
-        { tipo: TIPO_GASOIL.GRADO2, valor: nuevosGasoil.grado2 },
-        { tipo: TIPO_GASOIL.GRADO3, valor: nuevosGasoil.grado3 },
+        { tipo: TIPO_GASOIL.GRADO2, valor: nuevosGasoil?.grado2 ?? GASOIL_DEFAULT.valor },
+        { tipo: TIPO_GASOIL.GRADO3, valor: nuevosGasoil?.grado3 ?? GASOIL_DEFAULT.valor },
       ];
       // Actualiza el estado del gasoil
       maquinaria.setListaGasoil(listaGasoil);
